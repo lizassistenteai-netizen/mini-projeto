@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+    <h1>L Clicker</h1>
+    <p class="sub">Clique no botão e veja quantos <b>L</b> você já fez.</p>
+
+    <div class="hud">
+      <div class="stat">
+        <span class="label">Total de L:</span>
+        <span class="value" id="count">0</span>
+      </div>
+
+      <div class="buttons">
+        <button id="clickBtn">Fazer L</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </div>
+
+    <div class="arena" id="arena" aria-label="Área dos L"></div>
+  </main>
+
+  <script>
+    let total = 0;
+
+    const countEl = document.getElementById("count");
+    const arena = document.getElementById("arena");
+    const clickBtn = document.getElementById("clickBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function updateUI() {
+      countEl.textContent = total;
+    }
+
+    clickBtn.addEventListener("click", () => {
+      total++;
+      updateUI();
+
+      // cria um L novo do lado (efeito visual)
+      const l = document.createElement("span");
+      l.className = "l";
+      l.textContent = "L";
+      arena.appendChild(l);
+
+      // evita infinito travando o PC: limita a 400 letras na tela
+      if (arena.children.length > 400) {
+        arena.removeChild(arena.firstElementChild);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      total = 0;
+      updateUI();
+      arena.innerHTML = "";
+    });
+
+    updateUI();
+  </script>
+
+</body>
+</html>
+
